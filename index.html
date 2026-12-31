@@ -456,46 +456,7 @@ footer strong { color: var(--bright); font-family: Orbitron; }
 </footer>
 
 <script>
-const movies = [
-  ["Captain Partolia 1",2012,"Captain Partolia"],
-  ["Captain Partolia 2",2014,"Captain Partolia"],
-  ["Captain Partolia 3",2015,"Captain Partolia"],
-  ["Captain Partolia 4",2017,"Captain Partolia"],
-  ["Captain Partolia: Infinity World",2016,"Captain Partolia"],
-  ["Captain Partolia: Brand New Multi-Verse",2017,"Captain Partolia"],
-  ["Captain Partolia: Warlife",2018,"Captain Partolia"],
-  ["Deadpool And Captain Partolia",2019,"Captain Partolia"],
-  ["Captain Partolia: Zeus's Plea",2020,"Captain Partolia"],
-  ["Captain Partolia And Wolverine",2021,"Captain Partolia"],
-  ["Captain Partolia: The Fight Of The Century",2022,"Captain Partolia"],
-  ["Captain Partolia 5",2022,"Captain Partolia"],
-  ["Captain Partolia 6",2023,"Captain Partolia"],
-  ["Captain Partolia: The God Of The Gods",2023,"Captain Partolia"],
-  ["Captain Partolia: Villian's Return",2024,"Captain Partolia"],
-  ["Captain Partolia 7",2025,"Captain Partolia"],
-  ["Captain Partolia: Mayhem And Madness",2025,"Captain Partolia"],
-  ["Captain Partolia 8",2026,"Captain Partolia"],
-  ["Captain Partolia: Winter War",2026,"Captain Partolia"],
-  ["Captain Partolia 9",2027,"Captain Partolia"],
-  ["Captain Partolia: Partolia VS Doom",2027,"Captain Partolia"],
-
-  ["Sawblade",2013,"Sawblade"],
-  ["Sawblade 2",2015,"Sawblade"],
-  ["Sawblade 3",2017,"Sawblade"],
-  ["Sawblade And Captain Partolia",2018,"Sawblade"],
-  ["Sawblade And Deadpool",2019,"Sawblade"],
-  ["Sawblade: The Legend Of The 7 Stars",2022,"Sawblade"],
-  ["Sawblade 4",2022,"Sawblade"],
-  ["Sawblade 5",2024,"Sawblade"],
-  ["Sawblade 6",2026,"Sawblade"],
-  ["Sawblade: Life In The Galaxy",2026,"Sawblade"],
-
-  ["Odin 1",2020,"Odin"],
-  ["Odin 2",2024,"Odin"],
-  ["Odin: The God Of Thunder's Return",2025,"Odin"],
-  ["Odin 3",2025,"Odin"],
-  ["Odin 4",2026,"Odin"]
-];
+let movies = [];
 
 let currentFilter = "All";
 
@@ -529,18 +490,33 @@ document.querySelectorAll(".filter").forEach(button => {
 
 document.getElementById("search").addEventListener("input", renderMovies);
 
-const years = [...new Set(movies.map(movie => movie[1]))].sort((a,b) => a-b);
-document.getElementById("timelineList").innerHTML = years.map(year => {
-  const releases = movies.filter(movie => movie[1] === year);
-  return `
-    <div class="timeline-item">
-      <strong>${year}</strong>
-      <p>${releases.map(movie => movie[0]).join(" · ")}</p>
-    </div>
-  `;
-}).join("");
+function renderTimeline() {
+  const years = [...new Set(movies.map(movie => movie[1]))].sort((a,b) => a-b);
+  document.getElementById("timelineList").innerHTML = years.map(year => {
+    const releases = movies.filter(movie => movie[1] === year);
+    return `
+      <div class="timeline-item">
+        <strong>${year}</strong>
+        <p>${releases.map(movie => movie[0]).join(" · ")}</p>
+      </div>
+    `;
+  }).join("");
+}
 
-renderMovies();
+fetch("./movies.json")
+  .then(response => {
+    if (!response.ok) throw new Error("Could not load the movie database.");
+    return response.json();
+  })
+  .then(data => {
+    movies = data.map(movie => [movie.title, movie.year, movie.franchise]);
+    renderMovies();
+    renderTimeline();
+  })
+  .catch(error => {
+    document.getElementById("movieGrid").innerHTML = '<p class="empty">The movie database could not be loaded.</p>';
+    console.error(error);
+  });
 </script>
 </body>
 </html>
