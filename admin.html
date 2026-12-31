@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cosmic Future Movies — Admin</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;800&family=Inter:wght@400;500;600;700&display=swap');
+:root{color-scheme:dark;--cyan:#55d5ff;--purple:#9a7bff;--bg:#050916;--panel:#101b31;--muted:#9aacc5}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 10% 0%,#123c65,transparent 40%),radial-gradient(ellipse at 95% 20%,#29145d,transparent 38%),var(--bg);color:#fff;font:15px Inter,sans-serif;min-height:100vh}
+header{padding:26px 6%;border-bottom:1px solid #55d5ff33;background:#050916cc;display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap}
+.logo,h1,h2,.btn,.pill{font-family:Orbitron,sans-serif}.logo{font-weight:800;letter-spacing:2px;color:var(--cyan)}
+main{max-width:1100px;margin:auto;padding:44px 6% 80px}.eyebrow{color:var(--cyan);font:12px Orbitron;letter-spacing:4px}h1{font-size:clamp(28px,5vw,46px);margin:12px 0}p{color:var(--muted);line-height:1.65}
+.panel{background:#101b31e8;border:1px solid #55d5ff35;border-radius:14px;padding:24px;margin:22px 0;box-shadow:0 15px 50px #0005}
+.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.row>*{flex:1}
+input,select{width:100%;padding:12px;background:#071326;border:1px solid #55d5ff55;border-radius:7px;color:white;font:inherit}
+label{display:block;color:#bfd2e8;font-size:12px;margin:0 0 7px}
+.field{flex:1;min-width:130px}.btn{border:0;border-radius:7px;padding:13px 17px;cursor:pointer;background:var(--cyan);color:#00111d;font-weight:700;font-size:11px;letter-spacing:1px}
+.btn.secondary{background:#1b2b49;color:white;border:1px solid #55d5ff55}.btn.danger{background:#49202d;color:#ffdce3;border:1px solid #b84a68}
+.btn:disabled{opacity:.45;cursor:not-allowed}.status{padding:12px 14px;border-radius:7px;background:#09172a;color:#c8def5;margin-top:14px;white-space:pre-wrap}
+.status.error{border:1px solid #b84a68;color:#ffc1d0}.status.ok{border:1px solid #2c9e82;color:#a8f3d8}
+.movie{display:grid;grid-template-columns:minmax(180px,2fr) minmax(90px,.7fr) minmax(140px,1.2fr) auto;gap:10px;align-items:end;padding:14px 0;border-bottom:1px solid #ffffff14}
+.movie:last-child{border:0}.movie .btn{padding:10px}.small{font-size:12px}.hidden{display:none!important}.code{font:700 24px Orbitron;letter-spacing:5px;color:var(--cyan);padding:10px 0}
+a{color:var(--cyan)}@media(max-width:650px){.movie{grid-template-columns:1fr 1fr}.movie .title-field{grid-column:1/-1}.movie .franchise-field{grid-column:1/-1}}
+</style></head>
+<body>
+<header><div class="logo">COSMIC FUTURE MOVIES</div><a href="./index.html">← View website</a></header>
+<main>
+<div class="eyebrow">CONTROL CENTRE</div><h1>Movie database admin</h1>
+<p>Edit the film collection here. Once connected to the authorised GitHub account, Save publishes the changes to the live website.</p>
+<section class="panel" id="connectPanel">
+<h2>Secure GitHub sign-in</h2>
+<p>Connect using GitHub's device sign-in. Only the configured repository owner account can edit this database.</p>
+<button class="btn" id="connectBtn">CONNECT GITHUB</button>
+<div id="deviceBox" class="hidden"><p>On GitHub, enter this one-time code:</p><div class="code" id="userCode"></div><p><a id="verifyLink" href="https://github.com/login/device" target="_blank" rel="noopener">Open GitHub device verification ↗</a></p></div>
+<div class="status" id="authStatus">Not connected.</div>
+</section>
+<section class="panel hidden" id="editorPanel">
+<div class="row"><div><h2>Manage movies</h2><p id="countLabel">Loading database…</p></div><button class="btn secondary" id="addBtn">+ ADD MOVIE</button></div>
+<div id="movieList"></div>
+<div class="row" style="margin-top:22px"><button class="btn" id="saveBtn">SAVE & PUBLISH</button><button class="btn secondary" id="reloadBtn">DISCARD CHANGES</button></div>
+<div class="status" id="saveStatus">Changes are not published until you save.</div>
+</section>
+</main>
+<script>
+const OWNER = "charsouthworth00-hash";
+const REPO = "CJSStudiosCinematicUniverse";
+const CLIENT_ID = "PASTE_YOUR_GITHUB_OAUTH_APP_CLIENT_ID_HERE";
+const REQUIRED_LOGIN = "charsouthworth00-hash";
+let accessToken = "";
+let movies = [];
+let original = "";
+const franchises = ["Captain Partolia","Sawblade","Odin"];
+const $ = id => document.getElementById(id);
+function status(id,message,type=""){const el=$(id);el.textContent=message;el.className="status "+type;}
+function b64utf8(value){return btoa(unescape(encodeURIComponent(value)));}
+async function api(path,options={}) {
+ const response=await fetch("https://api.github.com"+path,{...options,headers:{Accept:"application/vnd.github+json",Authorization:"Bearer "+accessToken,"X-GitHub-Api-Version":"2022-11-28",...(options.headers||{})}});
+ const data=await response.json().catch(()=>({}));
+ if(!response.ok)throw new Error(data.message||"GitHub request failed ("+response.status+").");
+ return data;
+}
+async function connect(){
+ if(CLIENT_ID.startsWith("PASTE_")){status("authStatus","Setup needed: add your GitHub OAuth App Client ID in admin.html first.","error");return;}
+ $("connectBtn").disabled=true;
+ try{
+  const response=await fetch("https://github.com/login/device/code",{method:"POST",headers:{"Accept":"application/json","Content-Type":"application/x-www-form-urlencoded"},body:new URLSearchParams({client_id:CLIENT_ID,scope:"public_repo"})});
+  const data=await response.json();
+  if(!response.ok||!data.device_code)throw new Error(data.error_description||"Could not start GitHub sign-in.");
+  $("deviceBox").classList.remove("hidden");$("userCode").textContent=data.user_code;
+  status("authStatus","Waiting for GitHub authorisation…");
+  const interval=Math.max(Number(data.interval)||5,5)*1000;
+  const expires=Date.now()+(Number(data.expires_in)||900)*1000;
+  while(Date.now()<expires){
+   await new Promise(resolve=>setTimeout(resolve,interval));
+   const poll=await fetch("https://github.com/login/oauth/access_token",{method:"POST",headers:{"Accept":"application/json","Content-Type":"application/x-www-form-urlencoded"},body:new URLSearchParams({client_id:CLIENT_ID,device_code:data.device_code,grant_type:"urn:ietf:params:oauth:grant-type:device_code"})});
+   const tokenData=await poll.json();
+   if(tokenData.access_token){accessToken=tokenData.access_token;break;}
+   if(tokenData.error==="authorization_pending")continue;
+   if(tokenData.error==="slow_down")continue;
+   throw new Error(tokenData.error_description||tokenData.error||"GitHub sign-in failed.");
+  }
+  if(!accessToken)throw new Error("The sign-in code expired. Please try again.");
+  const user=await api("/user");
+  if(user.login.toLowerCase()!==REQUIRED_LOGIN.toLowerCase()){accessToken="";throw new Error("Signed in as @"+user.login+". This admin is restricted to @"+REQUIRED_LOGIN+".");}
+  $("connectBtn").classList.add("hidden");
+  status("authStatus","Connected as @"+user.login+". Loading movies…","ok");
+  $("editorPanel").classList.remove("hidden");
+  await loadMovies();
+ }catch(error){status("authStatus",error.message,"error");$("connectBtn").disabled=false;}
+}
+async function loadMovies(){
+ const file=await api("/repos/"+OWNER+"/"+REPO+"/contents/movies.json");
+ const decoded=decodeURIComponent(escape(atob(file.content.replace(/\n/g,""))));
+ movies=JSON.parse(decoded);original=JSON.stringify(movies);
+ render();
+ status("saveStatus","Database loaded. Changes are still unpublished.");
+}
+function render(){
+ $("countLabel").textContent=movies.length+" films · "+new Set(movies.map(m=>m.franchise)).size+" franchises";
+ $("movieList").innerHTML="";
+ movies.forEach((movie,index)=>{
+  const row=document.createElement("div");row.className="movie";
+  const title=document.createElement("div");title.className="field title-field";const titleLabel=document.createElement("label");titleLabel.textContent="Film title";const titleInput=document.createElement("input");titleInput.value=movie.title;titleInput.addEventListener("input",()=>movies[index].title=titleInput.value);title.append(titleLabel,titleInput);
+  const year=document.createElement("div");year.className="field";const yearLabel=document.createElement("label");yearLabel.textContent="Release year";const yearInput=document.createElement("input");yearInput.type="number";yearInput.min="1900";yearInput.max="2200";yearInput.value=movie.year;yearInput.addEventListener("input",()=>movies[index].year=Number(yearInput.value));year.append(yearLabel,yearInput);
+  const franchise=document.createElement("div");franchise.className="field franchise-field";const franchiseLabel=document.createElement("label");franchiseLabel.textContent="Franchise";const select=document.createElement("select");franchises.forEach(name=>{const option=document.createElement("option");option.value=name;option.textContent=name;select.append(option)});select.value=movie.franchise;select.addEventListener("change",()=>movies[index].franchise=select.value);franchise.append(franchiseLabel,select);
+  const remove=document.createElement("button");remove.className="btn danger";remove.textContent="DELETE";remove.addEventListener("click",()=>{if(confirm("Delete "+movie.title+"?")){movies.splice(index,1);render();}});row.append(title,year,franchise,remove);$("movieList").append(row);
+ });
+}
+$("connectBtn").addEventListener("click",connect);
+$("addBtn").addEventListener("click",()=>{movies.push({title:"New movie",year:new Date().getFullYear(),franchise:"Captain Partolia"});render();});
+$("reloadBtn").addEventListener("click",async()=>{try{await loadMovies();}catch(e){status("saveStatus",e.message,"error");}});
+$("saveBtn").addEventListener("click",async()=>{
+ if(!movies.every(m=>m.title.trim()&&Number.isInteger(Number(m.year))&&franchises.includes(m.franchise))){status("saveStatus","Check every film has a title, valid year and franchise.","error");return;}
+ $("saveBtn").disabled=true;
+ try{
+  const file=await api("/repos/"+OWNER+"/"+REPO+"/contents/movies.json");
+  const content=JSON.stringify(movies.map(m=>({title:m.title.trim(),year:Number(m.year),franchise:m.franchise})),null,2)+"\n";
+  await api("/repos/"+OWNER+"/"+REPO+"/contents/movies.json",{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify({message:"Update Cosmic Future Movies database",content:b64utf8(content),sha:file.sha})});
+  original=JSON.stringify(movies);status("saveStatus","Published successfully! The website will update when GitHub Pages finishes deploying.","ok");render();
+ }catch(error){status("saveStatus",error.message+" Your edits are still on this page; try saving again.","error");}
+ finally{$("saveBtn").disabled=false;}
+});
+</script></body></html>
