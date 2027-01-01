@@ -1,8 +1,63 @@
 [
   {
+    "title": "Iron Man",
+    "year": 2008,
+    "franchise": "Marvel"
+  },
+  {
+    "title": "The Apex Origins: Captain Partolia",
+    "year": 2009,
+    "franchise": "The Apex Origins"
+  },
+  {
+    "title": "The Apex Origins: Captain Partolia: The First Person In The Apex",
+    "year": 2009,
+    "franchise": "The Apex Origins"
+  },
+  {
+    "title": "The Apex",
+    "year": 2010,
+    "franchise": "The Apex"
+  },
+  {
+    "title": "The Apex Origins: Shan-Ri",
+    "year": 2010,
+    "franchise": "The Apex Origins"
+  },
+  {
+    "title": "The Apex Origins: Sawblade",
+    "year": 2011,
+    "franchise": "The Apex Origins"
+  },
+  {
     "title": "Captain Partolia",
     "year": 2012,
     "franchise": "Captain Partolia"
+  },
+  {
+    "title": "Captain Partolia 1",
+    "year": 2012,
+    "franchise": "Captain Partolia"
+  },
+  {
+    "title": "The Apex: Thunderlife",
+    "year": 2012,
+    "franchise": "The Apex"
+  },
+  {
+    "title": "Sawblade",
+    "year": 2013,
+    "franchise": "Sawblade"
+  },
+  {
+    "title": "The Apex: The Warlife Decade",
+    "year": 2013,
+    "franchise": "The Apex"
+  },
+  {
+    "title": "Arin 1",
+    "year": 2014,
+    "franchise": "The Apex"
   },
   {
     "title": "Captain Partolia 2",
@@ -15,13 +70,53 @@
     "franchise": "Captain Partolia"
   },
   {
-    "title": "Captain Partolia 4",
-    "year": 2017,
-    "franchise": "Captain Partolia"
+    "title": "Nightlord",
+    "year": 2015,
+    "franchise": "The Apex"
+  },
+  {
+    "title": "Sawblade 2",
+    "year": 2015,
+    "franchise": "Sawblade"
+  },
+  {
+    "title": "The Apex 2",
+    "year": 2015,
+    "franchise": "The Apex"
+  },
+  {
+    "title": "The Apex Origins: Njoran-Chi",
+    "year": 2015,
+    "franchise": "The Apex Origins"
+  },
+  {
+    "title": "Arin 2",
+    "year": 2016,
+    "franchise": "The Apex"
   },
   {
     "title": "Captain Partolia: Infinity World",
     "year": 2016,
+    "franchise": "Captain Partolia"
+  },
+  {
+    "title": "Shack 1",
+    "year": 2016,
+    "franchise": "The Apex"
+  },
+  {
+    "title": "The Apex 3",
+    "year": 2016,
+    "franchise": "The Apex"
+  },
+  {
+    "title": "The Apex Origins: Shack Kaye",
+    "year": 2016,
+    "franchise": "The Apex Origins"
+  },
+  {
+    "title": "Captain Partolia 4",
+    "year": 2017,
     "franchise": "Captain Partolia"
   },
   {
@@ -30,9 +125,69 @@
     "franchise": "Captain Partolia"
   },
   {
+    "title": "Sawblade 3",
+    "year": 2017,
+    "franchise": "Sawblade"
+  },
+  {
+    "title": "The Apex 4",
+    "year": 2017,
+    "franchise": "The Apex"
+  },
+  {
+    "title": "The Apex Origins: Arin",
+    "year": 2017,
+    "franchise": "The Apex Origins"
+  },
+  {
+    "title": "The Apex: Infinity Battle",
+    "year": 2017,
+    "franchise": "The Apex"
+  },
+  {
+    "title": "The Apex: The Holy Mission",
+    "year": 2017,
+    "franchise": "The Apex"
+  },
+  {
+    "title": "Arin 3",
+    "year": 2018,
+    "franchise": "The Apex"
+  },
+  {
+    "title": "Captain Partolia And Sawblade",
+    "year": 2018,
+    "franchise": "Captain Partolia"
+  },
+  {
     "title": "Captain Partolia: Warlife",
     "year": 2018,
     "franchise": "Captain Partolia"
+  },
+  {
+    "title": "Nightlord 2",
+    "year": 2018,
+    "franchise": "The Apex"
+  },
+  {
+    "title": "Sawblade And Captain Partolia",
+    "year": 2018,
+    "franchise": "Sawblade"
+  },
+  {
+    "title": "Shack 2",
+    "year": 2018,
+    "franchise": "The Apex"
+  },
+  {
+    "title": "The Apex: Endbattle",
+    "year": 2018,
+    "franchise": "The Apex"
+  },
+  {
+    "title": "Apex Origins: Odin",
+    "year": 2019,
+    "franchise": "The Apex Origins"
   },
   {
     "title": "Deadpool And Captain Partolia",
@@ -40,13 +195,63 @@
     "franchise": "Captain Partolia"
   },
   {
+    "title": "Nightlord 3",
+    "year": 2019,
+    "franchise": "The Apex"
+  },
+  {
+    "title": "Sawblade And Deadpool",
+    "year": 2019,
+    "franchise": "Sawblade"
+  },
+  {
+    "title": "Shack 3",
+    "year": 2019,
+    "franchise": "The Apex"
+  },
+  {
     "title": "Captain Partolia: Zeus's Plea",
     "year": 2020,
     "franchise": "Captain Partolia"
   },
   {
+    "title": "Odin 1",
+    "year": 2020,
+    "franchise": "Odin"
+  },
+  {
+    "title": "The Apex 5",
+    "year": 2020,
+    "franchise": "The Apex"
+  },
+  {
     "title": "Captain Partolia And Wolverine",
     "year": 2021,
+    "franchise": "Captain Partolia"
+  },
+  {
+    "title": "Nightlord 3 Pt. 2",
+    "year": 2021,
+    "franchise": "The Apex"
+  },
+  {
+    "title": "Njoran-Chi",
+    "year": 2021,
+    "franchise": "The Apex"
+  },
+  {
+    "title": "The Apex: The Alskeban Era",
+    "year": 2021,
+    "franchise": "The Apex"
+  },
+  {
+    "title": "Arin: Godlife",
+    "year": 2022,
+    "franchise": "The Apex"
+  },
+  {
+    "title": "Captain Partolia 5",
+    "year": 2022,
     "franchise": "Captain Partolia"
   },
   {
@@ -55,9 +260,29 @@
     "franchise": "Captain Partolia"
   },
   {
-    "title": "Captain Partolia 5",
+    "title": "Njoran-Chi 2",
     "year": 2022,
-    "franchise": "Captain Partolia"
+    "franchise": "The Apex"
+  },
+  {
+    "title": "Sawblade 4",
+    "year": 2022,
+    "franchise": "Sawblade"
+  },
+  {
+    "title": "Sawblade: The Legend Of The 7 Stars",
+    "year": 2022,
+    "franchise": "Sawblade"
+  },
+  {
+    "title": "Shack 4",
+    "year": 2022,
+    "franchise": "The Apex"
+  },
+  {
+    "title": "Arin 4",
+    "year": 2023,
+    "franchise": "The Apex"
   },
   {
     "title": "Captain Partolia 6",
@@ -70,9 +295,49 @@
     "franchise": "Captain Partolia"
   },
   {
+    "title": "Nightlord 4",
+    "year": 2023,
+    "franchise": "The Apex"
+  },
+  {
+    "title": "Njoran-Chi 3",
+    "year": 2023,
+    "franchise": "The Apex"
+  },
+  {
+    "title": "The Apex 6",
+    "year": 2023,
+    "franchise": "The Apex"
+  },
+  {
     "title": "Captain Partolia: Villian's Return",
     "year": 2024,
     "franchise": "Captain Partolia"
+  },
+  {
+    "title": "Njoran-Chi 3 Pt. 2",
+    "year": 2024,
+    "franchise": "The Apex"
+  },
+  {
+    "title": "Odin 2",
+    "year": 2024,
+    "franchise": "Odin"
+  },
+  {
+    "title": "Sawblade 5",
+    "year": 2024,
+    "franchise": "Sawblade"
+  },
+  {
+    "title": "The Apex: The Mission Of Nightlord",
+    "year": 2024,
+    "franchise": "The Apex"
+  },
+  {
+    "title": "Arin 5",
+    "year": 2025,
+    "franchise": "The Apex"
   },
   {
     "title": "Captain Partolia 7",
@@ -85,6 +350,36 @@
     "franchise": "Captain Partolia"
   },
   {
+    "title": "Odin 3",
+    "year": 2025,
+    "franchise": "Odin"
+  },
+  {
+    "title": "Odin: The God Of Thunder's Return",
+    "year": 2025,
+    "franchise": "Odin"
+  },
+  {
+    "title": "Shack 5",
+    "year": 2025,
+    "franchise": "The Apex"
+  },
+  {
+    "title": "The Apex 7",
+    "year": 2025,
+    "franchise": "The Apex"
+  },
+  {
+    "title": "The Apex Origins: Golina",
+    "year": 2025,
+    "franchise": "The Apex Origins"
+  },
+  {
+    "title": "Arin 6",
+    "year": 2026,
+    "franchise": "The Apex"
+  },
+  {
     "title": "Captain Partolia 8",
     "year": 2026,
     "franchise": "Captain Partolia"
@@ -95,54 +390,19 @@
     "franchise": "Captain Partolia"
   },
   {
-    "title": "Captain Partolia 9",
-    "year": 2027,
-    "franchise": "Captain Partolia"
+    "title": "Nightlord 4 Pt. 2",
+    "year": 2026,
+    "franchise": "The Apex"
   },
   {
-    "title": "Captain Partolia: Partolia VS Doom",
-    "year": 2027,
-    "franchise": "Captain Partolia"
+    "title": "Njoran-Chi 4",
+    "year": 2026,
+    "franchise": "The Apex"
   },
   {
-    "title": "Sawblade",
-    "year": 2013,
-    "franchise": "Sawblade"
-  },
-  {
-    "title": "Sawblade 2",
-    "year": 2015,
-    "franchise": "Sawblade"
-  },
-  {
-    "title": "Sawblade 3",
-    "year": 2017,
-    "franchise": "Sawblade"
-  },
-  {
-    "title": "Sawblade And Captain Partolia",
-    "year": 2018,
-    "franchise": "Sawblade"
-  },
-  {
-    "title": "Sawblade And Deadpool",
-    "year": 2019,
-    "franchise": "Sawblade"
-  },
-  {
-    "title": "Sawblade: The Legend Of The 7 Stars",
-    "year": 2022,
-    "franchise": "Sawblade"
-  },
-  {
-    "title": "Sawblade 4",
-    "year": 2022,
-    "franchise": "Sawblade"
-  },
-  {
-    "title": "Sawblade 5",
-    "year": 2024,
-    "franchise": "Sawblade"
+    "title": "Odin 4",
+    "year": 2026,
+    "franchise": "Odin"
   },
   {
     "title": "Sawblade 6",
@@ -155,29 +415,29 @@
     "franchise": "Sawblade"
   },
   {
-    "title": "Odin 1",
-    "year": 2020,
-    "franchise": "Odin"
-  },
-  {
-    "title": "Odin 2",
-    "year": 2024,
-    "franchise": "Odin"
-  },
-  {
-    "title": "Odin: The God Of Thunder's Return",
-    "year": 2025,
-    "franchise": "Odin"
-  },
-  {
-    "title": "Odin 3",
-    "year": 2025,
-    "franchise": "Odin"
-  },
-  {
-    "title": "Odin 4",
+    "title": "Shack And Njoran-Chi",
     "year": 2026,
-    "franchise": "Odin"
+    "franchise": "The Apex"
+  },
+  {
+    "title": "The Apex 8",
+    "year": 2026,
+    "franchise": "The Apex"
+  },
+  {
+    "title": "Captain Partolia 9",
+    "year": 2027,
+    "franchise": "Captain Partolia"
+  },
+  {
+    "title": "Captain Partolia: Partolia VS Doom",
+    "year": 2027,
+    "franchise": "Captain Partolia"
+  },
+  {
+    "title": "Golina",
+    "year": 2027,
+    "franchise": "The Apex"
   },
   {
     "title": "Sawblade 7",
@@ -188,201 +448,6 @@
     "title": "Sawblade: Life In The Galaxy Vol. 2",
     "year": 2028,
     "franchise": "Sawblade"
-  },
-  {
-    "title": "Captain Partolia And Sawblade",
-    "year": 2018,
-    "franchise": "Captain Partolia"
-  },
-  {
-    "title": "The Apex",
-    "year": 2010,
-    "franchise": "The Apex"
-  },
-  {
-    "title": "The Apex: Thunderlife",
-    "year": 2012,
-    "franchise": "The Apex"
-  },
-  {
-    "title": "The Apex: The Warlife Decade",
-    "year": 2013,
-    "franchise": "The Apex"
-  },
-  {
-    "title": "The Apex 2",
-    "year": 2015,
-    "franchise": "The Apex"
-  },
-  {
-    "title": "The Apex 3",
-    "year": 2016,
-    "franchise": "The Apex"
-  },
-  {
-    "title": "The Apex: The Holy Mission",
-    "year": 2017,
-    "franchise": "The Apex"
-  },
-  {
-    "title": "The Apex 4",
-    "year": 2017,
-    "franchise": "The Apex"
-  },
-  {
-    "title": "The Apex 5",
-    "year": 2020,
-    "franchise": "The Apex"
-  },
-  {
-    "title": "The Apex: The Alskeban Era",
-    "year": 2021,
-    "franchise": "The Apex"
-  },
-  {
-    "title": "The Apex 6",
-    "year": 2023,
-    "franchise": "The Apex"
-  },
-  {
-    "title": "The Apex: The Mission Of Nightlord",
-    "year": 2024,
-    "franchise": "The Apex"
-  },
-  {
-    "title": "The Apex 7",
-    "year": 2025,
-    "franchise": "The Apex"
-  },
-  {
-    "title": "The Apex 8",
-    "year": 2026,
-    "franchise": "The Apex"
-  },
-  {
-    "title": "Arin 1",
-    "year": 2014,
-    "franchise": "The Apex"
-  },
-  {
-    "title": "Arin 2",
-    "year": 2016,
-    "franchise": "The Apex"
-  },
-  {
-    "title": "Arin 3",
-    "year": 2018,
-    "franchise": "The Apex"
-  },
-  {
-    "title": "Arin: Godlife",
-    "year": 2022,
-    "franchise": "The Apex"
-  },
-  {
-    "title": "Arin 4",
-    "year": 2023,
-    "franchise": "The Apex"
-  },
-  {
-    "title": "Arin 5",
-    "year": 2025,
-    "franchise": "The Apex"
-  },
-  {
-    "title": "Arin 6",
-    "year": 2026,
-    "franchise": "The Apex"
-  },
-  {
-    "title": "Nightlord",
-    "year": 2015,
-    "franchise": "The Apex"
-  },
-  {
-    "title": "Nightlord 2",
-    "year": 2018,
-    "franchise": "The Apex"
-  },
-  {
-    "title": "Nightlord 3",
-    "year": 2019,
-    "franchise": "The Apex"
-  },
-  {
-    "title": "Nightlord 3 Pt. 2",
-    "year": 2021,
-    "franchise": "The Apex"
-  },
-  {
-    "title": "Nightlord 4",
-    "year": 2023,
-    "franchise": "The Apex"
-  },
-  {
-    "title": "Nightlord 4 Pt. 2",
-    "year": 2026,
-    "franchise": "The Apex"
-  },
-  {
-    "title": "Njoran-Chi",
-    "year": 2021,
-    "franchise": "The Apex"
-  },
-  {
-    "title": "Njoran-Chi 2",
-    "year": 2022,
-    "franchise": "The Apex"
-  },
-  {
-    "title": "Njoran-Chi 3",
-    "year": 2023,
-    "franchise": "The Apex"
-  },
-  {
-    "title": "Njoran-Chi 3 Pt. 2",
-    "year": 2024,
-    "franchise": "The Apex"
-  },
-  {
-    "title": "Njoran-Chi 4",
-    "year": 2026,
-    "franchise": "The Apex"
-  },
-  {
-    "title": "Shack And Njoran-Chi",
-    "year": 2026,
-    "franchise": "The Apex"
-  },
-  {
-    "title": "Shack 1",
-    "year": 2016,
-    "franchise": "The Apex"
-  },
-  {
-    "title": "Shack 2",
-    "year": 2018,
-    "franchise": "The Apex"
-  },
-  {
-    "title": "Shack 3",
-    "year": 2019,
-    "franchise": "The Apex"
-  },
-  {
-    "title": "Shack 4",
-    "year": 2022,
-    "franchise": "The Apex"
-  },
-  {
-    "title": "Shack 5",
-    "year": 2025,
-    "franchise": "The Apex"
-  },
-  {
-    "title": "Golina",
-    "year": 2027,
-    "franchise": "The Apex"
   },
   {
     "title": "Golina Vol. 2",
